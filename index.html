@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW Türkiye - 2026 Teknik Özellikler Kataloğu</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body { display: flex; height: 100vh; background-color: #f8f9fa; color: #222; }
+        
+        /* Sol Menü */
+        .sidebar { width: 340px; background-color: #ffffff; border-right: 1px solid #e2e8f0; padding: 25px; overflow-y: auto; }
+        .sidebar h2 { font-size: 14px; letter-spacing: 1.2px; margin-bottom: 25px; color: #1c69d4; font-weight: 800; text-transform: uppercase; border-bottom: 2px solid #f1f5f9; padding-bottom: 12px;}
+        .seri-item { padding: 14px; margin-bottom: 10px; background-color: #f1f5f9; border-radius: 6px; cursor: pointer; transition: all 0.2s ease; font-weight: 600; font-size: 14px; border-left: 4px solid transparent; }
+        .seri-item:hover { background-color: #e2e8f0; border-left-color: #64748b; }
+        .seri-item.active { background-color: #1c69d4; color: white; border-left-color: #004494; }
+
+        /* Sağ İçerik Alanı */
+        .content { flex: 1; padding: 40px; overflow-y: auto; }
+        .seri-header { margin-bottom: 35px; background: white; padding: 25px 30px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+        .seri-header h1 { font-size: 26px; font-weight: 700; color: #111; }
+
+        /* Model Kartları */
+        .model-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 25px; }
+        .model-card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between; }
+        
+        /* Model Başlık ve Görsel Alanı */
+        .model-card-header { display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #1c69d4; padding-bottom: 15px; }
+        .model-card h3 { font-size: 18px; color: #111; font-weight: 700; margin-bottom: 10px; text-align: center; align-self: flex-start; }
+        .model-thumb { width: 100%; max-width: 280px; height: auto; object-fit: contain; }
+        
+        .tech-spec { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid #f8f9fa; font-size: 13.5px; line-height: 1.4; }
+        .tech-spec span:first-child { color: #64748b; font-weight: 500; width: 42%; }
+        .tech-spec span:last-child { font-weight: 600; color: #0f172a; width: 58%; text-align: right; }
+        .tech-spec:last-child { border-bottom: none; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>BMW SERİLERİ (2026)</h2>
+        <div id="seriListesi"></div>
+    </div>
+
+    <div class="content" id="icerikAlani">
+        <div style="text-align: center; margin-top: 150px; color: #64748b;">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" style="margin-bottom: 15px;"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+            <h2>Modelleri ve 2026 teknik verilerini incelemek için sol menüden seçim yapın.</h2>
+        </div>
+    </div>
+
+    <script>
+        const bmwMimarisi = {
+          "seriler": [
+            {
+              "seri_adi": "BMW 1 Serisi (F70)",
+              "modeller": [
+                { 
+                  "model_adi": "BMW 120 (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/1-series/5-door/2024/navigation/bmw-1-series-architecture-stage-flyout-985x541.png",
+                  "motor": "1.5L Mild Hybrid 3 Silindirli Benzinli", "guc": "170 BG", "tork": "280 Nm", "hizlanma": "7.8 sn", "azami_hiz": "226 km/s", "tuketim": "5.3 - 6.0 lt / 100 km", "menzil": "Yok (Mild-Hybrid Benzinli)", "aktarma": "Önden Çekiş / 7 İleri Çift Kavrama", "bagaj": "300 Litre" 
+                }
+              ]
+            },
+            {
+              "seri_adi": "BMW 2 Serisi (U06)",
+              "modeller": [
+                { 
+                  "model_adi": "BMW 220i (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/2-series/active-tourer/2021/navigation/bmw-2-series-active-tourer-modelfinder-890x501.png",
+                  "motor": "1.5L 3 Silindir Turbo Benzin Mild Hybrid", "guc": "170 BG", "tork": "280 Nm", "hizlanma": "8.1 sn", "azami_hiz": "221 km/s", "tuketim": "5.9 - 6.2 lt / 100 km", "menzil": "Yok (Mild-Hybrid Benzinli)", "aktarma": "Önden Çekiş / 7 İleri Steptronic", "bagaj": "415 Litre" 
+                },
+                { 
+                  "model_adi": "BMW 230e xDrive (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/2-series/active-tourer/2021/navigation/bmw-2-series-active-tourer-modelfinder-890x501.png",
+                  "motor": "1.5L Turbo Benzin + Şarj Edilebilir Saf Elektrik Motoru", "guc": "326 BG", "tork": "477 Nm", "hizlanma": "5.5 sn", "azami_hiz": "205 km/s", "tuketim": "0.9 - 1.1 lt / 100 km", "menzil": "82 - 93 km (WLTP Saf Elektrikli Sürüş)", "aktarma": "xDrive Akıllı 4 Tekerlekten Çekiş", "bagaj": "406 Litre" 
+                }
+              ]
+            },
+            {
+              "seri_adi": "BMW 3 Serisi (G20 LCI)",
+              "modeller": [
+                { 
+                  "model_adi": "BMW 320i Sedan (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/3-series/sedan/2022/navigation/bmw-3-series-sedan-lci-modelfinder-890x501.png",
+                  "motor": "1.6L TwinPower Turbo 4 Silindirli Benzinli", "guc": "170 BG", "tork": "250 Nm", "hizlanma": "8.1 sn", "azami_hiz": "228 km/s", "tuketim": "7.3 - 7.6 lt / 100 km", "menzil": "Yok (Benzinli)", "aktarma": "Arkadan İtiş / 8 İleri Steptronic", "bagaj": "480 Litre" 
+                }
+              ]
+            },
+            {
+              "seri_adi": "BMW 4 Serisi (G22 / G23 / G26 LCI)",
+              "modeller": [
+                { 
+                  "model_adi": "BMW 420i Coupe (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/4-series/coupe/2024/navigation/bmw-4-series-coupe-architecture-stage-flyout-985x541.png",
+                  "motor": "1.6L TwinPower Turbo Benzin", "guc": "170 BG", "tork": "250 Nm", "hizlanma": "8.2 sn", "azami_hiz": "225 km/s", "tuketim": "7.4 - 7.9 lt / 100 km", "menzil": "Yok (Benzinli)", "aktarma": "Arkadan İtiş / 8 İleri Spor Otomatik", "bagaj": "440 Litre" 
+                },
+                { 
+                  "model_adi": "BMW 420i Gran Coupe (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/4-series/gran-coupe/2024/navigation/bmw-4-series-gran-coupe-architecture-stage-flyout-985x541.png",
+                  "motor": "1.6L TwinPower Turbo Benzin", "guc": "170 BG", "tork": "250 Nm", "hizlanma": "8.4 sn", "azami_hiz": "227 km/s", "tuketim": "7.6 - 8.1 lt / 100 km", "menzil": "Yok (Benzinli)", "aktarma": "Arkadan İtiş / 8 İleri Otomatik", "bagaj": "470 Litre" 
+                },
+                { 
+                  "model_adi": "BMW 430i Cabrio (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/4-series/convertible/2024/navigation/bmw-4-series-convertible-architecture-stage-flyout-985x541.png",
+                  "motor": "2.0L TwinPower Turbo Benzin", "guc": "245 BG", "tork": "400 Nm", "hizlanma": "6.4 sn", "azami_hiz": "250 km/s", "tuketim": "7.2 - 7.7 lt / 100 km", "menzil": "Yok (Benzinli)", "aktarma": "Arkadan İtiş / 8 İleri Steptronic", "bagaj": "385 Litre" 
+                }
+              ]
+            },
+            {
+              "seri_adi": "BMW i4 (G26 BEV LCI)",
+              "modeller": [
+                { 
+                  "model_adi": "BMW i4 eDrive40 (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/i-series/i4/2024/navigation/bmw-i4-architecture-stage-flyout-985x541.png",
+                  "motor": "Yüzde 100 Elektrikli / BMW Gen5 eDrive (70.2 kWh Net Batarya)", "guc": "218 BG", "tork": "430 Nm", "hizlanma": "6.0 sn", "azami_hiz": "190 km/s", "tuketim": "15.4 - 18.2 kWh / 100 km", "menzil": "483 - 563 km (2026 WLTP Resmi Verisi)", "aktarma": "Arkadan İtiş / Tek Oranlı Şanzıman", "bagaj": "470 Litre" 
+                }
+              ]
+            },
+            {
+              "seri_adi": "BMW 5 Serisi / i5 (G60)",
+              "modeller": [
+                { 
+                  "model_adi": "BMW 520i Sedan (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/5-series/sedan/2023/navigation/bmw-5-series-sedan-modelfinder-890x501.png",
+                  "motor": "2.0L 4 Silindir Turbo Benzin + 48V Mild Hybrid", "guc": "190 BG", "tork": "310 Nm", "hizlanma": "7.9 sn", "azami_hiz": "230 km/s", "tuketim": "6.0 - 6.5 lt / 100 km", "menzil": "Yok (Mild-Hybrid Benzinli)", "aktarma": "Arkadan İtiş / 8 İleri Steptronic", "bagaj": "520 Litre" 
+                },
+                { 
+                  "model_adi": "BMW i5 eDrive40 (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/5-series/sedan/2023/navigation/bmw-i5-sedan-modelfinder-890x501.png",
+                  "motor": "Yüzde 100 Elektrikli / Gen5 eDrive Arka Aks Motoru (81.2 kWh Net Batarya)", "guc": "218 BG", "tork": "400 Nm", "hizlanma": "7.4 sn", "azami_hiz": "190 km/s", "tuketim": "15.9 - 18.5 kWh / 100 km", "menzil": "497 - 582 km (2026 WLTP Resmi Verisi)", "aktarma": "Arkadan İtiş", "bagaj": "490 Litre" 
+                },
+                { 
+                  "model_adi": "BMW i5 M60 xDrive (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/5-series/sedan/2023/navigation/bmw-i5-sedan-modelfinder-890x501.png",
+                  "motor": "Yüzde 100 Elektrikli / Çift M Performans Motoru (81.2 kWh Net Batarya)", "guc": "601 BG", "tork": "820 Nm", "hizlanma": "3.8 sn", "azami_hiz": "230 km/s", "tuketim": "18.2 - 20.6 kWh / 100 km", "menzil": "455 - 516 km (2026 WLTP Resmi Verisi)", "aktarma": "M xDrive Akıllı 4 Çeker", "bagaj": "490 Litre" 
+                }
+              ]
+            },
+            {
+              "seri_adi": "BMW X1 / iX1 (U11)",
+              "modeller": [
+                { 
+                  "model_adi": "BMW X1 sDrive20i (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/x-series/x1/2022/navigation/bmw-x1-modelfinder-890x501.png",
+                  "motor": "1.5L 3 Silindir Turbo Benzin Mild Hybrid", "guc": "170 BG", "tork": "280 Nm", "hizlanma": "8.3 sn", "azami_hiz": "216 km/s", "tuketim": "6.3 - 6.4 lt / 100 km", "menzil": "Yok (Mild-Hybrid Benzinli)", "aktarma": "Önden Çekiş", "bagaj": "500 Litre" 
+                },
+                { 
+                  "model_adi": "BMW X1 xDrive25e (Plug-in Hybrid)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/x-series/x1/2022/navigation/bmw-x1-modelfinder-890x501.png",
+                  "motor": "1.5L 3 Silindir Turbo Benzin + Şarj Edilebilir Saf Elektrik Motoru (14.2 kWh Net Batarya)", "guc": "245 BG (Toplam Güç)", "tork": "477 Nm (Toplam Tork)", "hizlanma": "6.8 sn", "azami_hiz": "190 km/s", "tuketim": "0.7 - 1.1 lt / 100 km", "menzil": "71 - 86 km (WLTP Saf Elektrikli Sürüş)", "aktarma": "xDrive Akıllı 4 Tekerlekten Çekiş / 7 İleri Çift Kavrama", "bagaj": "490 Litre" 
+                },
+                { 
+                  "model_adi": "BMW iX1 eDrive20 (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/x-series/x1/2022/navigation/bmw-ix1-modelfinder-890x501.png",
+                  "motor": "Yüzde 100 Elektrikli / Ön Aks Senkron Motor (64.7 kWh Net Batarya)", "guc": "204 BG", "tork": "250 Nm", "hizlanma": "8.6 sn", "azami_hiz": "170 km/s", "tuketim": "15.4 - 17.2 kWh / 100 km", "menzil": "430 - 474 km (2026 WLTP Resmi Verisi)", "aktarma": "Önden Çekiş", "bagaj": "490 Litre" 
+                }
+              ]
+            },
+            {
+              "seri_adi": "BMW X2 / iX2 (U10)",
+              "modeller": [
+                { 
+                  "model_adi": "BMW X2 sDrive20i (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/x-series/x2/2023/navigation/bmw-x2-modelfinder-890x501.png",
+                  "motor": "1.5L 3 Silindir Turbo Benzin Mild Hybrid", "guc": "170 BG", "tork": "280 Nm", "hizlanma": "8.3 sn", "azami_hiz": "213 km/s", "tuketim": "6.0 - 6.5 lt / 100 km", "menzil": "Yok (Mild-Hybrid Benzinli)", "aktarma": "Önden Çekiş / 7 İleri Çift Kavrama", "bagaj": "560 Litre" 
+                },
+                { 
+                  "model_adi": "BMW iX2 eDrive20 (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/x-series/x2/2023/navigation/bmw-ix2-modelfinder-890x501.png",
+                  "motor": "Yüzde 100 Elektrikli / Ön Aks Senkron Motor (64.8 kWh Net Batarya)", "guc": "204 BG", "tork": "250 Nm", "hizlanma": "8.6 sn", "azami_hiz": "170 km/s", "tuketim": "15.3 - 16.9 kWh / 100 km", "menzil": "439 - 478 km (2026 WLTP Resmi Verisi)", "aktarma": "Önden Çekiş", "bagaj": "525 Litre" 
+                }
+              ]
+            },
+            {
+              "seri_adi": "BMW X3 / iX3 (G45 / G08 LCI)",
+              "modeller": [
+                { 
+                  "model_adi": "BMW X3 xDrive20d (G45)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/x-series/x3/2024/navigation/bmw-x3-architecture-stage-flyout-985x541.png",
+                  "motor": "2.0L 4 Silindir Turbo Dizel Mild Hybrid", "guc": "197 BG", "tork": "400 Nm", "hizlanma": "7.7 sn", "azami_hiz": "215 km/s", "tuketim": "5.8 - 6.4 lt / 100 km", "menzil": "Yok (Mild-Hybrid Dizel)", "aktarma": "xDrive Akıllı Dört Çeker", "bagaj": "570 Litre" 
+                },
+                { 
+                  "model_adi": "BMW iX3 50 xDrive (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/x-series/iX3/2021/navigation/bmw-ix3-modelfinder-890x501.png",
+                  "motor": "Yüzde 100 Elektrikli / Arka Aks Senkron Motor (74 kWh Net Batarya)", "guc": "218 BG", "tork": "400 Nm", "hizlanma": "8.0 sn", "azami_hiz": "180 km/s", "tuketim": "18.5 - 18.9 kWh / 100 km", "menzil": "460 km (2026 WLTP Resmi Verisi)", "aktarma": "Arkadan İtiş", "bagaj": "510 Litre" 
+                }
+              ]
+            },
+            {
+              "seri_adi": "BMW X5 (G05 LCI)",
+              "modeller": [
+                { 
+                  "model_adi": "BMW X5 xDrive40d (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/x-series/x5/2023/navigation/bmw-x5-modelfinder-890x501.png",
+                  "motor": "3.0L Sıralı 6 Silindir TwinPower Turbo Dizel + 48V Mild Hybrid", "guc": "352 BG", "tork": "720 Nm", "hizlanma": "5.5 sn", "azami_hiz": "250 km/s (Elektronik Sınırlı)", "tuketim": "7.3 - 8.4 lt / 100 km", "menzil": "Yok (Mild-Hybrid Dizel)", "aktarma": "xDrive Akıllı 4 Tekerlekten Çekiş / 8 İleri Steptronic", "bagaj": "650 Litre" 
+                }
+              ]
+            },
+            {
+              "seri_adi": "BMW X6 (G06 LCI)",
+              "modeller": [
+                { 
+                  "model_adi": "BMW X6 xDrive40d (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/x-series/x6/2023/navigation/bmw-x6-modelfinder-890x501.png",
+                  "motor": "3.0L Sıralı 6 Silindir Turbo Dizel Mild Hybrid", "guc": "352 BG", "tork": "720 Nm", "hizlanma": "5.5 sn", "azami_hiz": "250 km/s", "tuketim": "7.0 - 8.2 lt / 100 km", "menzil": "Yok (Mild-Hybrid Dizel)", "aktarma": "xDrive Akıllı Dört Çeker / 8 İleri Spor Steptronic", "bagaj": "580 Litre" 
+                }
+              ]
+            },
+            {
+              "seri_adi": "BMW iX (I20)",
+              "modeller": [
+                { 
+                  "model_adi": "BMW iX xDrive60 (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/i-series/ix/2021/navigation/bmw-ix-modelfinder-890x501.png",
+                  "motor": "Yüzde 100 Elektrikli / Çift Motor xDrive Mimarisi (105.2 kWh Net Batarya)", "guc": "530 BG", "tork": "700 Nm", "hizlanma": "4.6 sn", "azami_hiz": "250 km/s", "tuketim": "19.5 - 21.4 kWh / 100 km", "menzil": "500 - 561 km (2026 WLTP Resmi Verisi)", "aktarma": "xDrive Akıllı 4 Tekerlekten Çekiş", "bagaj": "500 Litre" 
+                },
+                { 
+                  "model_adi": "BMW iX M60 (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/i-series/ix/2021/navigation/bmw-ix-modelfinder-890x501.png",
+                  "motor": "Yüzde 100 Elektrikli / Çift M Performans Motoru (105.2 kWh Net Batarya)", "guc": "619 BG", "tork": "1100 Nm (Launch Control ile)", "hizlanma": "3.8 sn", "azami_hiz": "250 km/s", "tuketim": "21.9 - 24.5 kWh / 100 km", "menzil": "499 - 564 km (2026 WLTP Resmi Verisi)", "aktarma": "M xDrive Akıllı 4 Çeker", "bagaj": "500 Litre" 
+                }
+              ]
+            },
+            {
+              "seri_adi": "BMW 7 Serisi / i7 (G70)",
+              "modeller": [
+                { 
+                  "model_adi": "BMW 740d xDrive (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/7-series/sedan/2022/navigation/bmw-7-series-sedan-modelfinder-890x501.png",
+                  "motor": "3.0L Sıralı 6 Silindir Turbo Dizel Mild Hybrid", "guc": "300 BG", "tork": "670 Nm", "hizlanma": "5.8 sn", "azami_hiz": "250 km/s", "tuketim": "6.1 - 6.8 lt / 100 km", "menzil": "Yok (Mild-Hybrid Dizel)", "aktarma": "xDrive Akıllı Dört Çeker", "bagaj": "540 Litre" 
+                },
+                { 
+                  "model_adi": "BMW i7 xDrive60 (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/7-series/sedan/2022/navigation/bmw-7-series-sedan-modelfinder-890x501.png",
+                  "motor": "Yüzde 100 Elektrikli / Çift Motor xDrive Sistemi (101.7 kWh Net Batarya)", "guc": "544 BG", "tork": "745 Nm", "hizlanma": "4.7 sn", "azami_hiz": "240 km/s", "tuketim": "18.4 - 19.6 kWh / 100 km", "menzil": "591 - 625 km (2026 WLTP Resmi Verisi)", "aktarma": "xDrive Akıllı Dört Çeker", "bagaj": "500 Litre" 
+                },
+                { 
+                  "model_adi": "BMW i7 M70 xDrive (2026)", 
+                  "gorsel": "https://www.bmw.com.tr/content/dam/bmw/common/all-models/7-series/sedan/2022/navigation/bmw-i7-sedan-modelfinder-890x501.png",
+                  "motor": "Yüzde 100 Elektrikli / Çift M Performance Motoru (101.7 kWh Net Batarya)", "guc": "659 BG (Boost ile 680 BG)", "tork": "1100 Nm (M Launch Control ile)", "hizlanma": "3.7 sn", "azami_hiz": "250 km/s", "tuketim": "20.8 - 23.8 kWh / 100 km", "menzil": "490 - 560 km (2026 WLTP Resmi Verisi)", "aktarma": "M xDrive Akıllı 4 Çeker / Tek Oranlı", "bagaj": "500 Litre" 
+                }
+              ]
+            }
+          ]
+        };
+
+        const seriListesiDiv = document.getElementById('seriListesi');
+        const icerikAlaniDiv = document.getElementById('icerikAlani');
+
+        bmwMimarisi.seriler.forEach((seri, index) => {
+            const item = document.createElement('div');
+            item.classList.add('seri-item');
+            item.innerText = seri.seri_adi;
+            item.onclick = () => sayfaGuncelle(index, item);
+            seriListesiDiv.appendChild(item);
+        });
+
+        function sayfaGuncelle(index, element) {
+            document.querySelectorAll('.seri-item').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+
+            const veri = bmwMimarisi.seriler[index];
+            let kartlarHtml = '';
+
+            veri.modeller.forEach(m => {
+                kartlarHtml += `
+                    <div class="model-card">
+                        <div class="model-card-header">
+                            <h3>${m.model_adi}</h3>
+                            <img src="${m.gorsel}" class="model-thumb" alt="${m.model_adi}">
+                        </div>
+                        <div class="tech-spec"><span>Motor ve Batarya Mimarisi</span><span>${m.motor}</span></div>
+                        <div class="tech-spec"><span>Maksimum Güç</span><span>${m.guc}</span></div>
+                        <div class="tech-spec"><span>Maksimum Tork</span><span>${m.tork}</span></div>
+                        <div class="tech-spec"><span>0-100 km/s İvmelenme</span><span>${m.hizlanma}</span></div>
+                        <div class="tech-spec"><span>Azami Sürat</span><span>${m.azami_hiz}</span></div>
+                        <div class="tech-spec"><span>2026 WLTP Elektrikli/Hibrit Menzil</span><span style="color:#1c69d4; font-weight:700;">${m.menzil}</span></div>
+                        <div class="tech-spec"><span>Ortalama Enerji / Yakıt Tüketimi</span><span>${m.tuketim}</span></div>
+                        <div class="tech-spec"><span>Çekiş & Şanzıman Tipi</span><span>${m.aktarma}</span></div>
+                        <div class="tech-spec"><span>Yükleme (Bagaj) Hacmi</span><span>${m.bagaj}</span></div>
+                    </div>
+                `;
+            });
+
+            icerikAlaniDiv.innerHTML = `
+                <div class="seri-header">
+                    <h1>${veri.seri_adi}</h1>
+                </div>
+                <div class="model-grid">
+                    ${kartlarHtml}
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
